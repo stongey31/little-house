@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My Little House</title>
+  <meta name="theme-color" content="#fbe0e4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Little House">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="ui">
+    <nav id="roomTabs" aria-label="Rooms"></nav>
+    <div class="actions">
+      <button id="mapBtn" class="btn strong">Map</button>
+      <button id="undoBtn" class="btn">Undo</button>
+      <button id="soundBtn" class="btn">Sound On</button>
+      <button id="resetBtn" class="btn">Reset Room</button>
+      <button id="photoBtn" class="btn">Photo Mode</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="roomFrame">
+      <div id="room">
+        <svg id="backdrop" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+        <div id="elevator" hidden></div>
+        <div id="door" hidden></div>
+        <div id="items"></div>
+        <svg id="leashes" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+        <button id="doorBtn" hidden aria-label="Go out"><svg viewBox="0 0 48 48"><path d="M6 24L24 8L42 24M12 20V40H36V20M21 40V29H27V40"/></svg></button>
+        <button id="liftBtn" hidden></button>
+        <div id="tint"></div>
+        <svg id="dim" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </main>
+
+  <footer id="tray" class="ui">
+    <div id="catTabs" role="tablist"></div>
+    <div class="picker">
+      <button id="prevShelf" class="arrow" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <div id="shelf"></div>
+      <button id="nextShelf" class="arrow" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+  </footer>
+
+  <div id="itemBar" hidden>
+    <button data-act="flip" aria-label="Flip"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z"/></svg></button>
+    <button data-act="front" aria-label="Bring forward"><svg viewBox="0 0 24 24"><path d="M12 4l-6 7h4v9h4v-9h4z"/></svg></button>
+    <button data-act="back" aria-label="Send back"><svg viewBox="0 0 24 24"><path d="M12 20l6-7h-4V4h-4v9H6z"/></svg></button>
+    <button data-act="delete" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button>
+  </div>
+
+  <button id="exitPhoto" class="btn" hidden>Done</button>
+
+  <div id="confirm" hidden>
+    <div class="card">
+      <p id="confirmText"></p>
+      <button class="btn" id="confirmNo">Keep it</button>
+      <button class="btn strong" id="confirmYes">Start over</button>
+    </div>
+  </div>
+
+  <div id="map" hidden>
+    <div class="sheet">
+      <h2>Where do you want to go?</h2>
+      <div id="places"></div>
+      <button id="mapClose" class="btn">Stay here</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="wardrobe.js"></script>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
