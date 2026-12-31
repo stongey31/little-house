@@ -378,7 +378,7 @@
       return;
     }
     $('roomTabs').innerHTML =
-      `<button class="btn story" data-story="${story === 1 ? 2 : 1}">${story === 1 ? 'Go Upstairs \u25b2' : 'Go Downstairs \u25bc'}</button>` +
+      `<button class="btn story" data-story="${story === 1 ? 2 : 1}">${story === 1 ? 'Up \u25b2' : 'Down \u25bc'}</button>` +
       C.rooms.filter(r => r.story === story).map(r =>
         `<button class="btn ${r.id === state.current ? 'on' : ''}" data-room="${r.id}">${r.name}</button>`).join('');
   }
@@ -1072,7 +1072,10 @@
     renderShelf(true);
   });
 
-  const soundLabel = () => { $('soundBtn').textContent = soundOn ? 'Sound On' : 'Sound Off'; };
+  const soundLabel = () => {
+    $('soundBtn').textContent = soundOn ? 'Sound' : 'Muted';
+    $('soundBtn').classList.toggle('on', soundOn);
+  };
   $('soundBtn').addEventListener('click', () => {
     soundOn = !soundOn;
     try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) { /* not saved */ }
@@ -1084,7 +1087,7 @@
     playMode = on;
     select(null);
     document.body.classList.toggle('play', on);
-    $('playBtn').textContent = on ? 'Build Mode' : 'Play Mode';
+    $('playBtn').textContent = on ? 'Build' : 'Play';
     play('pop');
     renderItems();
     fit();

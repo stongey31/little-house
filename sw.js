@@ -1,5 +1,5 @@
 /* Offline support. Network first, so changes show up right away; cache when offline. */
-const CACHE = 'little-house-v5';
+const CACHE = 'little-house-v6';
 const FILES = [
   './', 'index.html', 'styles.css', 'wardrobe.js', 'catalog.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
