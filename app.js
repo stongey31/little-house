@@ -606,11 +606,12 @@
   function fit() {
     const stage = $('stage');
     const style = getComputedStyle(stage);
-    const availW = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 12;
-    const availH = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 12;
+    const frameBorder = 8; // 4px border on each side
+    const availW = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - frameBorder;
+    const availH = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - frameBorder;
     scale = Math.max(0.1, Math.min(availW / C.width, availH / C.height));
-    $('roomFrame').style.width = `${C.width * scale + 12}px`;
-    $('roomFrame').style.height = `${C.height * scale + 12}px`;
+    $('roomFrame').style.width = `${C.width * scale + frameBorder}px`;
+    $('roomFrame').style.height = `${C.height * scale + frameBorder}px`;
     $('room').style.transform = `scale(${scale})`;
     positionBar();
   }
