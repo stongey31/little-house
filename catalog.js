@@ -99,6 +99,12 @@
     character('boy', 'Boy', { w: 90, h: 165, r: 31, skin: '#a86f4d', hair: '#3d2f30', style: 'short', top: '#fbd9a0', bottom: '#8bc7ba' }),
     character('grandma', 'Grandma', { w: 100, h: 205, r: 31, skin: '#f6cfae', hair: '#d9d4e2', style: 'bun', top: '#cdb8ec', dress: true, glasses: true }),
     character('grandpa', 'Grandpa', { w: 100, h: 215, r: 31, skin: '#a86f4d', hair: '#d9d4e2', style: 'bald', top: '#f2a591', bottom: '#8a7f9e', glasses: true }),
+    character('sister', 'Big Sister', { w: 96, h: 205, r: 31, skin: '#c98e68', hair: '#3d2a24', style: 'ponytail', top: '#cdb8ec', bottom: '#6f7aa8' }),
+    character('brother', 'Big Brother', { w: 96, h: 210, r: 31, skin: '#f6cfae', hair: '#b8623e', style: 'short', top: '#8bc79a', bottom: '#6f7aa8' }),
+    character('friend', 'Friend', { w: 90, h: 165, r: 31, skin: '#8d5538', hair: '#2e2226', style: 'puffs', top: '#fbe08a', dress: true }),
+    character('classmate', 'Classmate', { w: 90, h: 165, r: 31, skin: '#e6b896', hair: '#5a3a2e', style: 'curly', top: '#f2a591', bottom: '#7d8fc4' }),
+    character('teacher', 'Teacher', { w: 100, h: 220, r: 32, skin: '#f6cfae', hair: '#b57e4a', style: 'bun', top: '#9fd3c7', dress: true, glasses: true }),
+    character('toddler', 'Toddler', { w: 80, h: 132, r: 28, skin: '#f8d7bb', hair: '#6d4c3d', style: 'curly', top: '#a9cdf2', bottom: '#7d9bd0' }),
     little('baby', 'Baby', 80, 100, anchor(80, 40, 33, 27),
       oval(40, 72, 24, 24, '#fbe08a') + circ(17, 70, 8, '#f8d7bb') + circ(63, 70, 8, '#f8d7bb') +
       oval(26, 92, 11, 7, '#fbe08a') + oval(54, 92, 11, 7, '#fbe08a') +
@@ -108,6 +114,23 @@
       oval(66, 70, 32, 22, '#e9bd8b') + rect(46, 74, 14, 22, 7, '#e9bd8b') + rect(76, 74, 14, 22, 7, '#e9bd8b') +
       circ(40, 40, 28, '#f2cfa5') +
       oval(14, 36, 10, 22, '#b9845c') + oval(66, 36, 10, 22, '#b9845c') + face(40, 38, 10)),
+    little('kitten', 'Kitten', 100, 95, anchor(100, 38, 38, 25),
+      path('M78 68 Q98 52 88 32', 'none', 'style="stroke-width:9"') +
+      oval(60, 68, 26, 20, '#fbd9a0') + rect(42, 72, 12, 20, 6, '#fbd9a0') + rect(66, 72, 12, 20, 6, '#fbd9a0') +
+      path('M18 30 L20 8 L34 22 M44 22 L56 8 L58 30', '#fbd9a0') +
+      circ(38, 38, 25, '#fbe3c4') + face(38, 38, 9)),
+    little('hamster', 'Hamster', 80, 72, anchor(80, 40, 34, 24),
+      circ(22, 18, 9, '#f2cfa5') + circ(58, 18, 9, '#f2cfa5') +
+      oval(40, 42, 30, 24, '#e9bd8b') + oval(40, 50, 18, 14, '#fff8ef') + face(40, 34, 10)),
+    little('frog', 'Frog', 90, 72, anchor(90, 45, 36, 24),
+      circ(28, 18, 11, '#7fca7a') + circ(62, 18, 11, '#7fca7a') +
+      oval(22, 62, 14, 7, '#7fca7a') + oval(68, 62, 14, 7, '#7fca7a') +
+      oval(45, 42, 32, 22, '#96d88e') + face(45, 36, 12)),
+    little('bird', 'Birdie', 80, 78, anchor(80, 36, 32, 20),
+      path('M58 50 L74 44 L70 58Z', '#6fc3f2') +
+      oval(42, 46, 22, 18, '#8fd0f5') + oval(48, 48, 12, 9, '#6fc3f2') +
+      circ(36, 30, 18, '#8fd0f5') + path('M18 32 L6 36 L18 40Z', '#fbe08a') + dot(30, 28, 4, INK) +
+      path('M34 62 V72 M46 62 V72', 'none', 'style="stroke:#f59a4a;stroke-width:5"')),
     little('turtle', 'Turtle', 110, 75, anchor(110, 30, 34, 20),
       oval(48, 64, 11, 8, '#9fd8a8') + oval(92, 64, 11, 8, '#9fd8a8') + path('M100 52 L109 60 L96 62Z', '#9fd8a8') +
       path('M36 60 Q38 14 72 14 Q106 14 106 60Z', '#7fb77a') + path('M56 24 L68 40 L86 36 M68 40 L66 60 M86 36 L92 60', 'none', 'style="stroke-width:3"') +
@@ -531,7 +554,173 @@
       oval(80, 46, 72, 30, '#a9cdf2') + oval(80, 40, 52, 18, '#fff8ef')) },
     { id: 'pet-food', name: 'Pet Food', category: 'decor', home: 'petshop', w: 90, h: 110, svg: art(
       path('M18 16 H72 L80 104 H10Z', '#f2a591') + rect(22, 42, 46, 36, 8, '#fff8ef') +
-      path('M32 60 q13 -14 26 0 q-13 14 -26 0 M58 60 l8 -7 v14Z', 'none', 'style="stroke-width:3"')) }
+      path('M32 60 q13 -14 26 0 q-13 14 -26 0 M58 60 l8 -7 v14Z', 'none', 'style="stroke-width:3"')) },
+
+    // Grocery Store
+    { id: 'grocery-shelf', name: 'Shelf', category: 'furniture', home: 'grocery', w: 220, h: 250, svg: art(
+      rect(10, 10, 200, 232, 12, '#fff8ef') +
+      rect(20, 22, 180, 62, 6, '#e8f4ec') + rect(20, 96, 180, 62, 6, '#e8f4ec') + rect(20, 170, 180, 62, 6, '#e8f4ec') +
+      rect(32, 34, 30, 46, 4, '#a9cdf2') + rect(70, 40, 26, 40, 4, '#fbe08a') + rect(104, 30, 32, 50, 4, '#f7a8b8') + rect(144, 38, 42, 42, 6, '#f2a591') +
+      rect(30, 108, 36, 46, 6, '#cdb8ec') + circ(94, 134, 20, '#7fca7a') + rect(126, 110, 30, 44, 5, '#fbd04a') + rect(162, 118, 28, 36, 5, '#a9cdf2') +
+      rect(34, 188, 44, 40, 6, '#f7b9a8') + rect(90, 184, 38, 44, 6, '#9fd3c7') + rect(140, 192, 46, 36, 8, '#fbe3c4')) },
+    { id: 'produce-stand', name: 'Produce', category: 'furniture', home: 'grocery', w: 220, h: 170, svg: art(
+      rect(14, 116, 192, 46, 8, '#d9a77c') + rect(8, 102, 204, 18, 8, '#e9bd8b') +
+      path('M18 102 L28 46 H192 L202 102Z', '#f2cfa5') +
+      circ(54, 70, 16, '#e86a6a') + circ(82, 74, 16, '#e86a6a') + circ(68, 52, 15, '#e86a6a') +
+      circ(120, 72, 16, '#f59a4a') + circ(148, 74, 16, '#fbe08a') + circ(134, 52, 15, '#7fca7a') +
+      circ(176, 70, 15, '#cdb8ec') + circ(162, 92, 14, '#7fca7a')) },
+    { id: 'checkout', name: 'Checkout', category: 'furniture', home: 'grocery', w: 220, h: 150,
+      tap: { mode: 'once', sound: 'ding', fx: '\u2605' }, svg: art(
+      rect(134, 16, 62, 38, 7, '#8bc7ba') + rect(144, 24, 42, 14, 3, '#e2f4ff') +
+      rect(12, 62, 196, 80, 10, '#a9cdf2') + rect(6, 48, 208, 18, 8, '#4a3a5a') +
+      rect(24, 84, 96, 36, 8, '#fff8ef') + path('M40 102 H104', 'none', 'style="stroke:#f7a8b8;stroke-width:6"')) },
+    { id: 'shopping-cart', name: 'Cart', category: 'furniture', home: 'grocery', w: 170, h: 150, svg: art(
+      path('M14 24 H34 L48 98 H144 L158 46 H40', 'none', 'style="stroke-width:8"') +
+      path('M44 46 H156 L144 98 H50Z', '#e8ecf4') +
+      path('M68 46 L66 98 M96 46 L94 98 M124 46 L120 98 M46 72 H150', 'none', 'style="stroke-width:3"') +
+      path('M48 98 L44 118 H138', 'none', 'style="stroke-width:8"') +
+      circ(54, 130, 14, '#8a7f9e') + circ(128, 130, 14, '#8a7f9e') +
+      rect(4, 16, 20, 14, 6, '#f7a8b8')) },
+    { id: 'cooler', name: 'Freezer', category: 'furniture', home: 'grocery', w: 190, h: 140,
+      tap: { mode: 'toggle', sound: 'pop' }, svg: art(
+      rect(10, 46, 170, 86, 12, '#cfeef0') + rect(6, 36, 178, 16, 8, '#9fd3c7') +
+      `<g class="when-off">${rect(18, 56, 154, 66, 8, '#e2f4ff')}</g>` +
+      `<g class="when-on">${rect(18, 56, 154, 66, 8, '#bfe3fb')}${rect(32, 74, 34, 40, 6, '#f7a8b8')}${rect(78, 72, 34, 42, 6, '#fbe08a')}${rect(124, 76, 34, 38, 6, '#cdb8ec')}</g>`) },
+    { id: 'milk', name: 'Milk', category: 'decor', home: 'grocery', w: 70, h: 95, svg: art(
+      rect(14, 28, 42, 60, 6, '#fff8ef') + path('M14 28 L35 8 L56 28Z', '#a9cdf2') +
+      rect(14, 48, 42, 22, 0, '#a9cdf2')) },
+    { id: 'bread', name: 'Bread', category: 'decor', home: 'grocery', w: 95, h: 65, svg: art(
+      path('M10 56 Q8 16 48 16 Q88 16 86 56Z', '#e9bd8b') +
+      path('M30 24 Q34 36 28 48 M48 20 Q52 34 46 48 M66 24 Q70 36 64 48', 'none', 'style="stroke:#c99a70;stroke-width:4"')) },
+    { id: 'apple', name: 'Apple', category: 'decor', home: 'grocery', w: 65, h: 70, svg: art(
+      path('M32 20 Q34 6 42 8', 'none') + path('M34 16 Q48 6 52 18 Q42 24 34 16Z', '#7fca7a') +
+      circ(26, 44, 18, '#e86a6a') + circ(40, 44, 18, '#e86a6a') + circ(33, 46, 17, '#e86a6a')) },
+    { id: 'carrot', name: 'Carrots', category: 'decor', home: 'grocery', w: 75, h: 85, svg: art(
+      path('M36 26 Q22 4 32 10 Q38 4 44 10 Q52 4 38 26Z', '#7fca7a') +
+      path('M24 28 H52 L38 78Z', '#f59a4a')) },
+    { id: 'shop-bag', name: 'Paper Bag', category: 'decor', home: 'grocery', w: 85, h: 100, svg: art(
+      path('M28 28 Q42 2 56 28', 'none') + rect(14, 28, 57, 66, 6, '#e9bd8b') +
+      path('M28 52 H57', 'none', 'style="stroke:#f7a8b8;stroke-width:6"')) },
+
+    // Camp
+    { id: 'log-cabin', name: 'Log Cabin', category: 'furniture', home: 'camp', w: 300, h: 260, svg: art(
+      rect(22, 108, 256, 142, 8, '#c99a70') +
+      [130, 152, 174, 196, 218, 240].map(y => path(`M22 ${y} H278`, 'none', 'style="stroke:#9c6f4a;stroke-width:3"')).join('') +
+      path('M4 114 L150 12 L296 114Z', '#9c6f4a') +
+      rect(112, 148, 76, 102, 8, '#5a435c') +
+      rect(46, 148, 44, 42, 6, '#fbe08a') + rect(210, 148, 44, 42, 6, '#fbe08a') +
+      path('M68 148 V190 M46 169 H90 M232 148 V190 M210 169 H254', 'none', 'style="stroke-width:3"')) },
+    { id: 'camp-tent', name: 'Camp Tent', category: 'furniture', home: 'camp', w: 230, h: 185, svg: art(
+      path('M115 12 L218 175 H12Z', '#f59a4a') +
+      path('M115 12 L168 175 H62Z', '#fbd9a0') +
+      path('M115 62 L152 175 H78Z', '#5a435c')) },
+    { id: 'campfire', name: 'Campfire', category: 'interactive', home: 'camp', behavior: 'lamp', glow: [70, 62], w: 140, h: 115, svg: art(
+      rect(14, 80, 112, 22, 10, '#9c6f4a', 'transform="rotate(8 70 91)"') +
+      rect(14, 80, 112, 22, 10, '#b9845c', 'transform="rotate(-8 70 91)"') +
+      `<g class="when-on flicker">${path('M36 86 Q28 42 54 52 Q52 18 72 10 Q84 36 96 32 Q118 52 102 86Z', '#f59a4a')}${path('M52 86 Q48 58 68 50 Q78 66 88 58 Q96 74 86 86Z', '#fbe08a')}</g>` +
+      `<g class="when-off">${circ(52, 86, 10, '#cfd3dd')}${circ(88, 86, 10, '#cfd3dd')}</g>`) },
+    { id: 'pine-tree', name: 'Pine Tree', category: 'decor', home: 'camp', w: 160, h: 270, svg: art(
+      rect(64, 198, 32, 64, 8, '#9c6f4a') +
+      path('M80 96 L12 206 H148Z', '#7fca7a') +
+      path('M80 48 L22 152 H138Z', '#8fd68a') +
+      path('M80 12 L34 102 H126Z', '#a3e29e')) },
+    { id: 'lantern', name: 'Lantern', category: 'interactive', home: 'camp', behavior: 'lamp', glow: [45, 55], w: 90, h: 110, svg: art(
+      path('M28 24 Q45 2 62 24', 'none') +
+      rect(18, 28, 54, 62, 12, '#fbe08a', 'class="shade"') +
+      rect(12, 20, 66, 14, 7, '#e86a6a') + rect(12, 84, 66, 16, 7, '#e86a6a')) },
+    { id: 'log-bench', name: 'Log Bench', category: 'furniture', home: 'camp', w: 200, h: 95, svg: art(
+      rect(26, 56, 26, 32, 6, '#9c6f4a') + rect(148, 56, 26, 32, 6, '#9c6f4a') +
+      rect(10, 26, 180, 42, 20, '#c99a70') + oval(28, 47, 14, 19, '#f2cfa5')) },
+    { id: 'smores', name: 'S\'mores', category: 'decor', home: 'camp', w: 110, h: 85,
+      tap: { mode: 'once', sound: 'sparkle', fx: '\u2665', move: 'wiggle' }, svg: art(
+      path('M8 74 L92 14', 'none', 'style="stroke:#9c6f4a;stroke-width:8"') +
+      rect(52, 14, 34, 28, 10, '#fff8ef', 'transform="rotate(-38 69 28)"')) },
+    { id: 'sleeping-bag', name: 'Sleep Bag', category: 'rugs', layer: 'rug', home: 'camp', w: 210, h: 80, svg: art(
+      rect(8, 12, 194, 56, 24, '#9fd3c7') + rect(14, 18, 52, 44, 18, '#fff8ef') +
+      path('M68 12 V68', 'none', 'style="stroke:#6d5472;stroke-width:4"')) },
+
+    // School
+    { id: 'chalkboard', name: 'Chalkboard', category: 'interactive', layer: 'wall', home: 'school', w: 300, h: 175,
+      tap: { mode: 'toggle', sound: 'sparkle' }, svg: art(
+      rect(8, 8, 284, 150, 12, '#d9a77c') + rect(22, 22, 256, 122, 6, '#4c7c66') +
+      `<g class="when-off" fill="#fff8ef" stroke="none" font-size="38" font-weight="800"><text x="48" y="88">A B C</text><text x="176" y="114">1 2 3</text></g>` +
+      `<g class="when-on">${star(74, 78, 22, '#fbe08a')}${circ(150, 82, 22, '#f7a8b8')}${path('M206 106 L232 56 L258 106Z', '#a9cdf2')}</g>` +
+      rect(4, 154, 292, 16, 6, '#c99a70')) },
+    { id: 'school-desk', name: 'School Desk', category: 'furniture', home: 'school', w: 150, h: 130, svg: art(
+      path('M24 62 V120 M126 62 V120', 'none', 'style="stroke-width:9"') +
+      rect(10, 42, 130, 26, 8, '#f2cfa5') + rect(18, 66, 114, 22, 6, '#a9cdf2')) },
+    { id: 'teacher-desk', name: 'Big Desk', category: 'furniture', home: 'school', w: 230, h: 140, svg: art(
+      rect(14, 42, 202, 90, 10, '#e9bd8b') + rect(6, 30, 218, 18, 8, '#d9a77c') +
+      rect(28, 56, 60, 26, 5, '#fbe3c4') + rect(28, 90, 60, 26, 5, '#fbe3c4') +
+      circ(166, 20, 13, '#e86a6a') + path('M166 8 Q172 2 178 8', 'none', 'style="stroke:#7fca7a;stroke-width:4"')) },
+    { id: 'cubbies', name: 'Cubbies', category: 'furniture', home: 'school', w: 210, h: 190, svg: art(
+      rect(10, 10, 190, 170, 12, '#f2cfa5') +
+      rect(22, 22, 80, 70, 6, '#d9a77c') + rect(108, 22, 80, 70, 6, '#d9a77c') +
+      rect(22, 100, 80, 70, 6, '#d9a77c') + rect(108, 100, 80, 70, 6, '#d9a77c')) },
+    { id: 'globe', name: 'Globe', category: 'decor', home: 'school', w: 95, h: 115,
+      tap: { mode: 'once', sound: 'sparkle', move: 'wiggle' }, svg: art(
+      path('M48 86 V104 M24 106 H72', 'none', 'style="stroke-width:8"') +
+      path('M20 48 Q48 92 76 48', 'none', 'style="stroke-width:6"') +
+      circ(48, 46, 32, '#8fd0f5') + path('M32 34 Q46 28 54 44 Q42 54 30 48Z', '#7fca7a') + path('M58 56 Q68 54 70 64 Q60 68 56 60Z', '#7fca7a')) },
+    { id: 'abc-poster', name: 'ABC Poster', category: 'decor', layer: 'wall', home: 'school', w: 120, h: 145, svg: art(
+      rect(6, 6, 108, 133, 10, '#fff8ef') +
+      rect(18, 22, 24, 24, 4, '#f7a8b8') + rect(48, 22, 24, 24, 4, '#fbe08a') + rect(78, 22, 24, 24, 4, '#a9cdf2') +
+      rect(18, 56, 24, 24, 4, '#9fd3c7') + rect(48, 56, 24, 24, 4, '#cdb8ec') + rect(78, 56, 24, 24, 4, '#f2a591') +
+      path('M20 100 H100 M20 116 H84', 'none', 'style="stroke-width:5"')) },
+    { id: 'school-bell', name: 'School Bell', category: 'interactive', layer: 'wall', home: 'school', w: 85, h: 90,
+      tap: { mode: 'once', sound: 'bell', fx: '\u266a', move: 'wiggle' }, svg: art(
+      path('M14 68 H71 L62 28 Q62 12 42 12 Q22 12 22 28Z', '#fbe08a') +
+      circ(42, 74, 10, '#f59a4a')) },
+    { id: 'lunchbox', name: 'Lunchbox', category: 'decor', home: 'school', w: 95, h: 80, svg: art(
+      path('M32 24 Q48 6 64 24', 'none') + rect(10, 24, 75, 48, 12, '#f7a8b8') +
+      rect(34, 40, 26, 12, 4, '#fff8ef')) },
+
+    // Community Pool
+    { id: 'big-pool', name: 'Big Pool', category: 'rugs', layer: 'rug', home: 'pool', w: 540, h: 175, svg: art(
+      rect(6, 14, 528, 152, 68, '#e8ecf4') +
+      rect(24, 30, 492, 120, 56, '#6fc3f2') +
+      path('M76 74 q30 -10 60 0 t60 0 M290 108 q30 -10 60 0 t60 0 M140 124 q24 -8 48 0', 'none', 'style="stroke:#fff;stroke-width:4"')) },
+    { id: 'waterfall', name: 'Waterfall', category: 'interactive', home: 'pool', w: 230, h: 250,
+      tap: { mode: 'toggle', sound: 'splash', fx: 'bubble' }, svg: art(
+      path('M16 238 Q12 86 64 52 Q115 16 176 48 Q220 76 218 238Z', '#b8c0d0') +
+      path('M68 58 Q114 48 160 60 V222 Q114 238 68 222Z', '#78caf5') +
+      `<g class="when-on">${path('M88 64 V216 M114 60 V220 M140 66 V214', 'none', 'class="flow" style="stroke:#fff;stroke-width:7;stroke-dasharray:14 14"')}</g>` +
+      `<g class="when-on">${circ(72, 224, 14, '#fff')}${circ(112, 232, 18, '#fff')}${circ(156, 224, 15, '#fff')}</g>` +
+      circ(46, 86, 22, '#9fd8a8') + circ(188, 92, 24, '#9fd8a8') +
+      oval(114, 226, 86, 18, '#a7e2ff')) },
+    { id: 'waterslide', name: 'Waterslide', category: 'interactive', home: 'pool', w: 280, h: 260,
+      tap: { mode: 'once', sound: 'splash', fx: 'bubble' }, svg: art(
+      path('M226 42 V246 M260 42 V246 M226 80 H260 M226 116 H260 M226 152 H260 M226 188 H260 M226 220 H260', 'none', 'style="stroke-width:9"') +
+      path('M226 40 Q154 42 124 126 Q98 206 16 210 V242 Q122 242 154 146 Q178 78 226 76Z', '#f7a8b8') +
+      path('M216 54 Q162 58 136 136 Q112 214 28 224', 'none', 'class="flow" style="stroke:#8fd0f5;stroke-width:12;stroke-dasharray:18 14"') +
+      rect(210, 28, 60, 20, 8, '#fbe08a')) },
+    { id: 'pool-float', name: 'Flamingo', category: 'decor', home: 'pool', w: 120, h: 110,
+      tap: { mode: 'once', sound: 'squeak', move: 'bounce' }, svg: art(
+      oval(60, 72, 50, 26, '#f7a8b8') + oval(60, 72, 24, 11, '#8fd0f5') +
+      path('M26 68 Q12 36 28 18 Q40 10 46 22 Q40 30 34 28 Q26 42 40 62', '#f7a8b8') +
+      path('M44 18 L56 22 L44 26Z', '#4a3a5a') + dot(34, 19, 3, INK)) },
+    { id: 'beach-ball', name: 'Beach Ball', category: 'decor', home: 'pool', w: 80, h: 80,
+      tap: { mode: 'once', sound: 'boing', move: 'bounce' }, svg: art(
+      circ(40, 40, 34, '#fff8ef') +
+      path('M40 6 A34 34 0 0 1 72 52 L40 40Z', '#e86a6a') +
+      path('M40 74 A34 34 0 0 1 8 28 L40 40Z', '#6fa8e8') +
+      path('M40 6 A34 34 0 0 0 8 28 L40 40Z', '#fbe08a') +
+      circ(40, 40, 8, '#fff')) },
+    { id: 'umbrella', name: 'Umbrella', category: 'furniture', home: 'pool', w: 190, h: 240, svg: art(
+      path('M95 82 V226', 'none', 'style="stroke-width:9"') + oval(95, 226, 32, 9, '#cfd3dd') +
+      path('M10 92 Q95 8 180 92Z', '#f7a8b8') +
+      path('M52 92 Q95 16 138 92Z', '#fff8ef') +
+      path('M82 92 Q95 22 108 92Z', '#6fc3f2')) },
+    { id: 'lounger', name: 'Lounger', category: 'furniture', home: 'pool', w: 200, h: 100, svg: art(
+      path('M36 70 L28 92 M164 70 L172 92', 'none', 'style="stroke-width:8"') +
+      path('M14 28 L66 64 H188 V76 H58 L8 38Z', '#fff8ef') +
+      rect(64, 52, 118, 16, 8, '#a9cdf2')) },
+    { id: 'diving-board', name: 'Dive Board', category: 'furniture', home: 'pool', w: 165, h: 90,
+      tap: { mode: 'once', sound: 'boing', move: 'wiggle' }, svg: art(
+      rect(112, 44, 42, 38, 6, '#cfd3dd') + rect(10, 32, 146, 18, 7, '#a9cdf2')) },
+    { id: 'beach-towel', name: 'Beach Towel', category: 'rugs', layer: 'rug', home: 'pool', w: 180, h: 70, svg: art(
+      rect(8, 10, 164, 50, 10, '#fbe08a') +
+      rect(34, 10, 26, 50, 0, '#fff8ef') + rect(88, 10, 26, 50, 0, '#f7a8b8') + rect(142, 10, 26, 50, 0, '#fff8ef')) }
   ];
 
 
@@ -558,8 +747,13 @@
   // Things you can put other things inside.
   // box: [x, y, w, h] where they sit. front: drawn over them. needsOpen: hidden while shut.
   const small = (i, w, h) => !i.layer && !i.container && i.w <= w && i.h <= h;
-  const isPet = i => i.id === 'puppy' || i.id === 'turtle';
+  const isPet = i => ['puppy', 'turtle', 'kitten', 'hamster', 'frog', 'bird'].includes(i.id);
   const inside = {
+    bed: { box: [56, 28, 200, 122], sleep: true, accepts: i => i.behavior === 'person',
+      front: art(path('M120 95 H262 Q275 95 275 110 V145 H120 Q100 120 120 95Z', '#f7a8b8') +
+        dot(160, 118, 7, '#fff') + dot(205, 130, 7, '#fff') + dot(245, 112, 7, '#fff')) },
+    'sleeping-bag': { box: [18, 8, 174, 64], sleep: true, accepts: i => i.behavior === 'person',
+      front: art(rect(66, 12, 136, 56, 20, '#9fd3c7') + path('M68 12 V68', 'none', 'style="stroke:#6d5472;stroke-width:4"')) },
     'toy-chest': { box: [22, 4, 136, 94], needsOpen: true, accepts: i => small(i, 230, 160),
       front: art(rect(12, 56, 156, 66, 10, '#f2a591') + path('M90 56 V122') + circ(90, 82, 8, '#fbd9a0')) },
     fridge: { box: [24, 108, 92, 140], needsOpen: true, free: true, accepts: i => i.behavior !== 'person' && small(i, 120, 110) },
@@ -574,7 +768,18 @@
       front: `<rect x="14" y="44" width="192" height="68" fill="#6fc3f2" opacity=".28"/>` +
         art(path('M14 44 q24 -8 48 0 t48 0 t48 0 t48 0', 'none', 'style="stroke:#fff"') + rect(10, 112, 200, 20, 8, '#e9bd8b')) },
     pond: { box: [40, -40, 220, 118], accepts: i => i.id === 'duck' || isPet(i),
-      front: art(path('M38 60 Q150 84 262 60 Q240 92 150 92 Q60 92 38 60Z', '#8fd0f5')) }
+      front: art(path('M38 60 Q150 84 262 60 Q240 92 150 92 Q60 92 38 60Z', '#8fd0f5')) },
+    'shopping-cart': { box: [44, -20, 104, 118], accepts: i => i.id === 'baby' || isPet(i) || small(i, 120, 120),
+      front: art(path('M44 46 H156 L144 98 H50Z', '#e8ecf4', 'fill-opacity=".55"') +
+        path('M68 46 L66 98 M96 46 L94 98 M124 46 L120 98 M46 72 H150', 'none', 'style="stroke-width:3"')) },
+    cooler: { box: [22, 34, 146, 92], needsOpen: true, accepts: i => i.behavior !== 'person' && small(i, 110, 110),
+      front: art(rect(18, 86, 154, 46, 8, '#cfeef0')) },
+    'log-cabin': { box: [108, 126, 84, 126], accepts: i => i.behavior === 'person' || small(i, 110, 120) },
+    'camp-tent': { box: [68, 40, 94, 138], accepts: i => i.behavior === 'person' || small(i, 110, 120) },
+    'big-pool': { box: [32, -80, 476, 222], accepts: i => i.behavior === 'person' || i.id === 'duck' || i.id === 'frog' || i.id === 'pool-float' || i.id === 'beach-ball',
+      front: `<rect x="24" y="92" width="492" height="58" rx="34" fill="#6fc3f2" opacity=".42"/>` +
+        art(path('M48 92 q32 -10 64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0', 'none', 'style="stroke:#fff;stroke-width:4"')) },
+    cubbies: { box: [22, 22, 166, 148], free: true, accepts: i => i.behavior !== 'person' && small(i, 120, 120) }
   };
   items.forEach(item => { if (inside[item.id]) item.container = inside[item.id]; });
 
@@ -702,6 +907,51 @@
       { item: 'pet-bed', x: 560, y: 540 },
       { item: 'kitty', x: 560, y: 520, inside: 6 },
       { item: 'bunny', x: 330, y: 530 }
+    ] },
+    { id: 'grocery', name: 'Grocery Store', story: 'grocery', door: { x: 905 }, wall: 'wall-sky', floor: 'floor-white', items: [
+      { item: 'grocery-shelf', x: 130, y: 345 },
+      { item: 'produce-stand', x: 375, y: 385 },
+      { item: 'cooler', x: 615, y: 405 },
+      { item: 'checkout', x: 720, y: 520 },
+      { item: 'shopping-cart', x: 260, y: 530 },
+      { item: 'milk', x: 255, y: 500, inside: 4 },
+      { item: 'apple', x: 300, y: 505, inside: 4 },
+      { item: 'bread', x: 460, y: 540 },
+      { item: 'carrot', x: 550, y: 545 }
+    ] },
+    { id: 'camp', name: 'Camp', story: 'camp', outdoor: true, scenery: 'forest', door: { x: 905, gate: true }, wall: 'sky-blue', floor: 'ground-grass', items: [
+      { item: 'sun', x: 470, y: 85 },
+      { item: 'pine-tree', x: 85, y: 305 },
+      { item: 'log-cabin', x: 310, y: 345 },
+      { item: 'camp-tent', x: 650, y: 385 },
+      { item: 'campfire', x: 455, y: 535 },
+      { item: 'log-bench', x: 215, y: 545 },
+      { item: 'sleeping-bag', x: 685, y: 560 },
+      { item: 'lantern', x: 215, y: 465 },
+      { item: 'smores', x: 545, y: 500 }
+    ] },
+    { id: 'school', name: 'School', story: 'school', door: { x: 905 }, wall: 'wall-butter', floor: 'floor-wood', items: [
+      { item: 'chalkboard', x: 450, y: 175 },
+      { item: 'abc-poster', x: 145, y: 180 },
+      { item: 'school-bell', x: 715, y: 145 },
+      { item: 'cubbies', x: 130, y: 375 },
+      { item: 'teacher-desk', x: 450, y: 405 },
+      { item: 'globe', x: 365, y: 325 },
+      { item: 'school-desk', x: 270, y: 535 },
+      { item: 'school-desk', x: 470, y: 535 },
+      { item: 'school-desk', x: 670, y: 535 },
+      { item: 'lunchbox', x: 670, y: 470 }
+    ] },
+    { id: 'pool', name: 'Pool', story: 'pool', outdoor: true, door: { x: 905, gate: true }, wall: 'sky-blue', floor: 'ground-stones', items: [
+      { item: 'sun', x: 470, y: 80 },
+      { item: 'waterfall', x: 180, y: 345 },
+      { item: 'waterslide', x: 690, y: 345 },
+      { item: 'big-pool', x: 430, y: 525 },
+      { item: 'pool-float', x: 330, y: 515, inside: 3 },
+      { item: 'beach-ball', x: 510, y: 520, inside: 3 },
+      { item: 'umbrella', x: 85, y: 465 },
+      { item: 'lounger', x: 760, y: 570 },
+      { item: 'beach-towel', x: 170, y: 580 }
     ] }
   ];
 

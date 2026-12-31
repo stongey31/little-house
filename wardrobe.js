@@ -45,7 +45,17 @@
     { id: 'chef', name: 'Chef', top: '#fff', bottom: '#8a7f9e', sleeves: '#fff', deco: g => buttons(g) + rect(g.cx - g.t * .8, g.hip - 16, g.t * 1.6, 22, 5, '#f7b9a8') },
     { id: 'builder', name: 'Builder', top: '#f59a4a', bottom: '#6f7aa8', shoes: '#8a5a44', deco: g => path(`M${g.cx - g.t} ${g.neck + 26}H${g.cx + g.t}M${g.cx} ${g.neck + 3}V${g.hip - 2}`, 'none', 'style="stroke:#fbe08a;stroke-width:6"') },
     { id: 'soccer', name: 'Soccer Kit', top: '#7fca7a', bottom: '#fff', shoes: '#4a3a5a', deco: g => circ(g.cx, g.neck + 22, 9, '#fff', thin) + dot(g.cx, g.neck + 22, 3, INK) },
-    { id: 'astronaut', name: 'Astronaut', top: '#e8ecf4', bottom: '#e8ecf4', sleeves: '#e8ecf4', shoes: '#a9b4c8', deco: g => rect(g.cx - 12, g.neck + 14, 24, 18, 4, '#a9cdf2', thin) + dot(g.cx - 4, g.neck + 23, 3, '#e86a6a') + dot(g.cx + 5, g.neck + 23, 3, '#7fca7a') }
+    { id: 'astronaut', name: 'Astronaut', top: '#e8ecf4', bottom: '#e8ecf4', sleeves: '#e8ecf4', shoes: '#a9b4c8', deco: g => rect(g.cx - 12, g.neck + 14, 24, 18, 4, '#a9cdf2', thin) + dot(g.cx - 4, g.neck + 23, 3, '#e86a6a') + dot(g.cx + 5, g.neck + 23, 3, '#7fca7a') },
+    { id: 'mermaid', name: 'Mermaid', gown: true, top: '#6fc3b2', barefoot: true, deco: g => path(`M${g.cx - g.t} ${g.neck + 24} Q${g.cx} ${g.neck + 36} ${g.cx + g.t} ${g.neck + 24}`, 'none', 'style="stroke:#f7a8b8;stroke-width:8"') + path(`M${g.cx - 12} ${g.hip + 8} q6 8 12 0 q6 8 12 0`, 'none', 'style="stroke:#e2f4ff;stroke-width:3"') + path(`M${g.cx - 14} ${g.hip + 26} q7 8 14 0 q7 8 14 0`, 'none', 'style="stroke:#e2f4ff;stroke-width:3"') },
+    { id: 'camper', name: 'Camper', top: '#8bc79a', bottom: '#c9a77c', shoes: '#8a5a44', deco: g => path(`M${g.cx - g.t * .7} ${g.neck + 2} L${g.cx} ${g.neck + 20} L${g.cx + g.t * .7} ${g.neck + 2}Z`, '#fbd04a') },
+    { id: 'lifeguard', name: 'Lifeguard', top: '#f27171', bottom: '#f27171', barefoot: true, deco: g => rect(g.cx - 12, g.neck + 14, 24, 24, 5, '#fff', thin) + path(`M${g.cx} ${g.neck + 18}v16M${g.cx - 8} ${g.neck + 26}h16`, 'none', 'style="stroke:#f27171;stroke-width:5"') },
+    { id: 'scout', name: 'Scout', top: '#d9b990', bottom: '#7d8a68', shoes: '#8a5a44', deco: g => path(`M${g.cx - g.t * .65} ${g.neck + 2} L${g.cx + g.t * .75} ${g.hip - 4}`, 'none', 'style="stroke:#4c7c66;stroke-width:10"') + dot(g.cx - 6, g.neck + 18, 4, '#fbd04a') + dot(g.cx + 2, g.neck + 28, 4, '#e86a6a') + dot(g.cx + 10, g.neck + 38, 4, '#6fa8e8') },
+    { id: 'school', name: 'School', dress: true, top: '#6f7aa8', shoes: '#4a3a5a', deco: g => path(`M${g.cx - g.t * .65} ${g.neck + 2} L${g.cx} ${g.neck + 16} L${g.cx + g.t * .65} ${g.neck + 2}Z`, '#fff') + path(`M${g.cx} ${g.neck + 14} V${g.neck + 32}`, 'none', 'style="stroke:#e86a6a;stroke-width:6"') },
+    { id: 'apron', name: 'Grocer', top: '#9fd3c7', bottom: '#7d8fc4', deco: g => rect(g.cx - g.t * .78, g.neck + 18, g.t * 1.56, g.hip - g.neck - 10, 6, '#fff8ef', thin) + rect(g.cx - 10, g.neck + 30, 20, 14, 3, '#f7a8b8', thin) },
+    { id: 'pirate', name: 'Pirate', top: '#fff8ef', bottom: '#5a435c', shoes: '#4a3a5a', deco: g => path(`M${g.cx - g.t} ${g.neck + 16}H${g.cx + g.t}M${g.cx - g.t} ${g.neck + 32}H${g.cx + g.t}`, 'none', 'style="stroke:#e86a6a;stroke-width:6"') + rect(g.cx - 7, g.hip - 12, 14, 10, 2, '#fbd04a', thin) },
+    { id: 'wizard', name: 'Wizard', gown: true, top: '#6c5fa8', shoes: '#4a3a5a', deco: g => star(g.cx - 10, g.neck + 26, 7, '#fbe08a') + star(g.cx + 12, g.hip + 10, 8, '#fbe08a') + dot(g.cx + 4, g.neck + 16, 3, '#fff') },
+    { id: 'unicorn', name: 'Unicorn', dress: true, top: '#ffe3f1', deco: g => path(`M${g.cx - g.t} ${g.hip - 14}H${g.cx + g.t}`, 'none', 'style="stroke:#f7a8b8;stroke-width:7"') + path(`M${g.cx - g.t} ${g.hip - 6}H${g.cx + g.t}`, 'none', 'style="stroke:#fbe08a;stroke-width:6"') + path(`M${g.cx - g.t} ${g.hip + 1}H${g.cx + g.t}`, 'none', 'style="stroke:#8fd0f5;stroke-width:6"') + star(g.cx, g.neck + 18, 8, '#fbe08a') },
+    { id: 'berry-pjs', name: 'Berry PJs', top: '#f7a8b8', bottom: '#f7a8b8', sleeves: '#f7a8b8', shoes: '#fff8ef', deco: g => star(g.cx - 9, g.neck + 18, 5, '#fbe08a') + star(g.cx + 10, g.neck + 30, 5, '#fff') + dot(g.cx - 4, g.hip - 8, 3, '#fff') }
   ];
 
   /* ---------- Extras. a = head and body measurements ---------- */
@@ -72,7 +82,20 @@
     { id: 'purse', name: 'Purse', slot: 'hand', draw: a => path(`M${a.cx + a.t + 2} ${a.hip + 2}q9 -22 18 0`) + rect(a.cx + a.t - 3, a.hip, 28, 22, 7, '#f2718f') },
     { id: 'bouquet', name: 'Bouquet', slot: 'hand', draw: a => path(`M${a.cx - a.t - 9} ${a.hip - 6}l-10 -20M${a.cx - a.t - 9} ${a.hip - 6}l4 -24`, 'none', thin) + circ(a.cx - a.t - 20, a.hip - 30, 8, '#f7a8b8', thin) + circ(a.cx - a.t - 4, a.hip - 34, 8, '#cdb8ec', thin) }
 ,
-    { id: 'leash', name: 'Dog Leash', slot: 'leash', draw: a => path(`M${a.cx - 19} ${a.hy + a.r - 7}Q${a.cx} ${a.hy + a.r + 6} ${a.cx + 19} ${a.hy + a.r - 7}`, 'none', 'style="stroke:#e86a6a;stroke-width:9"') + circ(a.cx, a.hy + a.r + 3, 6, '#fbd04a', thin) }
+    { id: 'leash', name: 'Dog Leash', slot: 'leash', draw: a => path(`M${a.cx - 19} ${a.hy + a.r - 7}Q${a.cx} ${a.hy + a.r + 6} ${a.cx + 19} ${a.hy + a.r - 7}`, 'none', 'style="stroke:#e86a6a;stroke-width:9"') + circ(a.cx, a.hy + a.r + 3, 6, '#fbd04a', thin) },
+    { id: 'unicorn-horn', name: 'Unicorn', slot: 'head', draw: a => path(`M${a.cx - 22} ${top(a) + 12}L${a.cx - 28} ${top(a) - 12}L${a.cx - 10} ${top(a) + 4}ZM${a.cx + 22} ${top(a) + 12}L${a.cx + 28} ${top(a) - 12}L${a.cx + 10} ${top(a) + 4}Z`, '#fff') + path(`M${a.cx - 8} ${top(a) + 8}L${a.cx} ${top(a) - 34}L${a.cx + 8} ${top(a) + 8}Z`, '#fbe08a') },
+    { id: 'wizard-hat', name: 'Wizard Hat', slot: 'head', draw: a => oval(a.cx, top(a) + 10, a.r + 14, 9, '#6c5fa8') + path(`M${a.cx - 22} ${top(a) + 10}L${a.cx} ${top(a) - 42}L${a.cx + 22} ${top(a) + 10}Z`, '#6c5fa8') + star(a.cx, top(a) - 10, 7, '#fbe08a') },
+    { id: 'chef-hat', name: 'Chef Hat', slot: 'head', draw: a => rect(a.cx - 20, top(a) - 4, 40, 18, 4, '#fff') + circ(a.cx - 15, top(a) - 10, 12, '#fff') + circ(a.cx, top(a) - 16, 14, '#fff') + circ(a.cx + 15, top(a) - 10, 12, '#fff') },
+    { id: 'camp-hat', name: 'Ranger Hat', slot: 'head', draw: a => oval(a.cx, top(a) + 10, a.r + 16, 9, '#c9a77c') + rect(a.cx - 20, top(a) - 14, 40, 24, 10, '#c9a77c') + path(`M${a.cx - 20} ${top(a) + 2}H${a.cx + 20}`, 'none', 'style="stroke:#4c7c66;stroke-width:6"') },
+    { id: 'bunny-ears', name: 'Bunny Ears', slot: 'head', draw: a => oval(a.cx - 14, top(a) - 18, 8, 24, '#fbc4cf') + oval(a.cx + 14, top(a) - 18, 8, 24, '#fbc4cf') + oval(a.cx - 14, top(a) - 16, 4, 14, '#fff', 'stroke="none"') + oval(a.cx + 14, top(a) - 16, 4, 14, '#fff', 'stroke="none"') },
+    { id: 'headphones', name: 'Headphones', slot: 'head', draw: a => path(`M${a.cx - a.r - 2} ${a.hy} Q${a.cx} ${top(a) - 20} ${a.cx + a.r + 2} ${a.hy}`, 'none', 'style="stroke:#9b86bd;stroke-width:7"') + rect(a.cx - a.r - 10, a.hy - 12, 13, 24, 6, '#f7a8b8') + rect(a.cx + a.r - 3, a.hy - 12, 13, 24, 6, '#f7a8b8') },
+    { id: 'goggles', name: 'Goggles', slot: 'face', draw: a => rect(a.cx - a.r * .34 - 13, a.hy - 5, 26, 17, 8, '#8fd0f5', thin) + rect(a.cx + a.r * .34 - 13, a.hy - 5, 26, 17, 8, '#8fd0f5', thin) + path(`M${a.cx - 3} ${a.hy + 3}h6`, 'none', thin) },
+    { id: 'snorkel', name: 'Snorkel', slot: 'face', draw: a => rect(a.cx - a.r * .34 - 13, a.hy - 5, 26, 17, 8, '#8fd0f5', thin) + rect(a.cx + a.r * .34 - 13, a.hy - 5, 26, 17, 8, '#8fd0f5', thin) + path(`M${a.cx + a.r + 2} ${a.hy + 12} Q${a.cx + a.r + 12} ${a.hy + 10} ${a.cx + a.r + 10} ${top(a) - 8}`, 'none', 'style="stroke:#fbe08a;stroke-width:7"') },
+    { id: 'bowtie', name: 'Bow Tie', slot: 'neck', draw: a => path(`M${a.cx} ${a.neck + 10}L${a.cx - 14} ${a.neck + 2}V${a.neck + 18}ZM${a.cx} ${a.neck + 10}L${a.cx + 14} ${a.neck + 2}V${a.neck + 18}Z`, '#e86a6a', thin) + circ(a.cx, a.neck + 10, 4, '#e86a6a', thin) },
+    { id: 'icecream-hand', name: 'Ice Cream', slot: 'hand', draw: a => path(`M${a.cx + a.t + 4} ${a.hip - 12}L${a.cx + a.t + 12} ${a.hip + 8}L${a.cx + a.t + 20} ${a.hip - 12}Z`, '#e9bd8b', thin) + circ(a.cx + a.t + 12, a.hip - 18, 10, '#f7a8b8', thin) },
+    { id: 'apple-hand', name: 'Apple', slot: 'hand', draw: a => circ(a.cx - a.t - 10, a.hip - 10, 10, '#e86a6a', thin) + path(`M${a.cx - a.t - 10} ${a.hip - 20}l4 -6`, 'none', 'style="stroke:#7fca7a;stroke-width:3"') },
+    { id: 'pencil-hand', name: 'Pencil', slot: 'hand', draw: a => path(`M${a.cx + a.t + 8} ${a.hip}l14 -32`, 'none', 'style="stroke:#fbe08a;stroke-width:8"') + path(`M${a.cx + a.t + 22} ${a.hip - 32}l3 -7l4 4Z`, '#f6cfae', thin) },
+    { id: 'guitar-hand', name: 'Guitar', slot: 'hand', draw: a => path(`M${a.cx - a.t - 12} ${a.hip - 10}l22 -30`, 'none', 'style="stroke:#9c6f4a;stroke-width:6"') + oval(a.cx - a.t - 14, a.hip - 4, 14, 18, '#e9bd8b', thin) + dot(a.cx - a.t - 14, a.hip - 4, 4, '#5a435c') }
   ];
 
   const byId = list => Object.fromEntries(list.map(x => [x.id, x]));
@@ -96,6 +119,9 @@
     let back = '', front = '';
     if (style === 'long') back = rect(cx - r - 5, hy - 8, 2 * r + 10, r + 34, 20, hair);
     if (style === 'pigtails') back = circ(cx - r - 2, hy + 8, r * 0.4, hair) + circ(cx + r + 2, hy + 8, r * 0.4, hair);
+    if (style === 'puffs') back = circ(cx - r + 2, hy - r + 4, r * 0.42, hair) + circ(cx + r - 2, hy - r + 4, r * 0.42, hair);
+    if (style === 'ponytail') back = oval(cx + r + 6, hy + 6, r * 0.36, r * 0.62, hair, `transform="rotate(-18 ${cx + r + 6} ${hy + 6})"`);
+    if (style === 'curly') back = circ(cx - r + 2, hy + 4, r * 0.42, hair) + circ(cx + r - 2, hy + 4, r * 0.42, hair) + circ(cx - r + 6, hy + r * 0.6, r * 0.36, hair) + circ(cx + r - 6, hy + r * 0.6, r * 0.36, hair);
     if (style === 'bun') back = circ(cx, hy - r - 1, r * 0.38, hair);
     if (style !== 'bald') front = path(`M${cx - r} ${hy + 2} C${cx - r - 2} ${hy - r - 12} ${cx + r + 2} ${hy - r - 12} ${cx + r} ${hy + 2} Q${cx + r * 0.3} ${hy - r * 0.2} ${cx + r * 0.1} ${hy - r * 0.65} Q${cx - r * 0.35} ${hy - r * 0.15} ${cx - r} ${hy + 2}Z`, hair);
     else front = path(`M${cx - r} ${hy} q-6 -14 6 -20 M${cx + r} ${hy} q6 -14 -6 -20`, 'none', `style="stroke:${hair};stroke-width:9"`);

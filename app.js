@@ -19,6 +19,7 @@
   const history = [];     // earlier room layouts, for Undo
   let scale = 1;
   let drag = null;       // the one finger or mouse currently dragging
+  let playMode = false;  // when true, furniture is locked and only people/pets move
   let nextUid = Date.now();
 
   /* ---------- Saving ---------- */
@@ -74,36 +75,72 @@
     woof: [[240, 0, .12, 130], [260, .2, .14, 130]],
     chime: [[784, 0, .5], [622, .35, .6]],
     ding: [[1318, 0, .7]],
+    bell: [[1047, 0, .18], [1319, .14, .18], [1047, .28, .18], [1319, .42, .45]],
     sparkle: [[1047, 0, .12], [1319, .08, .12], [1568, .16, .12], [2093, .24, .25]],
     tune: [[523, 0, .2], [659, .2, .2], [784, .4, .2], [659, .6, .2], [880, .8, .2], [784, 1, .4]],
     piano: [[262, 0, .3], [330, .18, .3], [392, .36, .3], [523, .54, .6]],
     drum: [[150, 0, .14, 50], [150, .2, .14, 50], [190, .4, .2, 60]],
     train: [[370, 0, .3], [466, 0, .3], [370, .4, .6], [466, .4, .6]],
     water: [[500, 0, .1, 900], [640, .09, .1, 1100], [450, .2, .1, 850], [700, .3, .1, 1200]],
+    splash: [[320, 0, .12, 820], [560, .07, .14, 240], [420, .16, .16, 980]],
     flush: [[700, 0, .9, 90], [420, .1, .8, 70]],
-    lift: [[130, 0, 1, 260]]
+    lift: [[130, 0, 1, 260]],
+    honk: [[392, 0, .14], [494, 0, .14], [392, .22, .18], [494, .22, .18]]
   };
+
+  function ensureAudio() {
+    if (navigator.audioSession) {
+      try { navigator.audioSession.type = 'playback'; } catch (e) { /* older browser */ }
+    }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audio) audio = new Ctx();
+    return audio;
+  }
+
+  function unlockAudio() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    try {
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+  window.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
 
   function play(name) {
     if (!soundOn || !SOUNDS[name]) return;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    audio = audio || new Ctx();
-    if (audio.state === 'suspended') audio.resume();
-    SOUNDS[name].forEach(([pitch, start, length, slide]) => {
-      const osc = audio.createOscillator();
-      const gain = audio.createGain();
-      const t = audio.currentTime + start;
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(pitch, t);
-      if (slide) osc.frequency.exponentialRampToValueAtTime(slide, t + length);
-      gain.gain.setValueAtTime(.0001, t);
-      gain.gain.exponentialRampToValueAtTime(.16, t + .02);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + length);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(t);
-      osc.stop(t + length + .05);
-    });
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const schedule = () => {
+      const base = ctx.currentTime;
+      SOUNDS[name].forEach(([pitch, start, length, slide]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = base + start;
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, t);
+        if (slide) osc.frequency.exponentialRampToValueAtTime(slide, t + length);
+        gain.gain.setValueAtTime(.0001, t);
+        gain.gain.exponentialRampToValueAtTime(.22, t + .02);
+        gain.gain.exponentialRampToValueAtTime(.0001, t + length);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + length + .05);
+      });
+    };
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(schedule).catch(() => {});
+    } else {
+      schedule();
+    }
   }
 
   /* ---------- Undo ---------- */
@@ -142,6 +179,17 @@
   // Hills and a picket fence stand in for the baseboard outdoors.
   function scenery() {
     const { width: W, floorY: F } = C;
+    if (roomDef().scenery === 'forest') {
+      const pines = [40, 125, 220, 340, 460, 585, 700, 815, 930].map((x, i) => {
+        const h = 155 + (i % 3) * 32;
+        const c = i % 2 ? '#7fbc87' : '#96ce96';
+        return `<rect x="${x - 8}" y="${F - 36}" width="16" height="44" fill="#a87c5b" stroke="#6d5472" stroke-width="3"/>` +
+          `<path d="M${x} ${F - h}L${x - 46} ${F - h + 74}H${x + 46}Z" fill="${c}" stroke="#6d5472" stroke-width="4" stroke-linejoin="round"/>` +
+          `<path d="M${x} ${F - h + 34}L${x - 58} ${F - h + 120}H${x + 58}Z" fill="${c}" stroke="#6d5472" stroke-width="4" stroke-linejoin="round"/>`;
+      }).join('');
+      return `<path d="M0 ${F}V${F - 120}Q240 ${F - 200} 500 ${F - 110}Q780 ${F - 190} ${W} ${F - 110}V${F}Z" fill="#b4deb0"/>${pines}` +
+        `<rect y="${F - 10}" width="${W}" height="14" fill="#90c888"/>`;
+    }
     let pickets = '';
     for (let x = 14; x < W; x += 62) pickets += `<path d="M${x} ${F + 8}V${F - 70}l17 -18l17 18V${F + 8}Z"/>`;
     return `<path d="M0 ${F}V${F - 110}Q180 ${F - 210} 400 ${F - 90}Q640 ${F - 220} ${W} ${F - 100}V${F}Z" fill="#bfe5b4"/>` +
@@ -170,8 +218,10 @@
     const holder = holderOf(piece);
     let s = 1;
     if (holder) {
-      const [, , bw, bh] = itemById[holder.item].container.box;
-      s = Math.min(1, bw / item.w, bh / item.h);
+      const c = itemById[holder.item].container;
+      const [, , bw, bh] = c.box;
+      if (c.sleep) s = Math.min(0.88, (bw * 1.05) / item.h, bh / item.w);
+      else s = Math.min(1, bw / item.w, bh / item.h);
     }
     return { w: item.w * s, h: item.h * s };
   }
@@ -185,6 +235,11 @@
     const top = holder.y - h.h / 2 + by;
     piece.in = holder.uid;
     const size = sizeOf(piece);
+    if (c.sleep) {
+      piece.x = Math.round(left + bw * 0.48);
+      piece.y = Math.round(top + bh * 0.56);
+      return;
+    }
     piece.x = Math.round(clamp(piece.x, left + size.w / 2, left + bw - size.w / 2));
     piece.y = Math.round(c.free ? clamp(piece.y, top + size.h / 2, top + bh - size.h / 2) : top + bh - size.h / 2);
   }
@@ -243,6 +298,9 @@
     el.style.top = `${piece.y - h / 2}px`;
   }
 
+  const isTappable = item => !!(item.tap || item.behavior === 'lamp' || item.behavior === 'window');
+  const isMovable = item => !playMode || item.behavior === 'person';
+
   function makeEl(piece, front) {
     const item = itemById[piece.item];
     const el = document.createElement('div');
@@ -251,8 +309,14 @@
     el.innerHTML = front ? `<svg viewBox="0 0 ${item.w} ${item.h}">${item.container.front}</svg>` : artFor(item, piece.wear);
     el.classList.toggle('on', !!piece.on);
     el.classList.toggle('flip', !!piece.flip);
-    el.classList.toggle('selected', !front && piece.uid === selected);
+    el.classList.toggle('selected', !front && !playMode && piece.uid === selected);
+    const holder = !front && holderOf(piece);
+    const sleeping = !!(holder && itemById[holder.item].container && itemById[holder.item].container.sleep);
+    el.classList.toggle('sleeping', sleeping);
+    el.classList.toggle('face-right', sleeping && !!holder.flip);
     el.classList.toggle('lit', item.behavior === 'lamp' && !!piece.on);
+    el.classList.toggle('locked', !front && !isMovable(item));
+    el.classList.toggle('tappable', !front && isTappable(item));
     if (item.behavior === 'window') el.classList.add(`sky-${room().time}`);
     place(el, piece);
     return el;
@@ -406,14 +470,43 @@
   const PLACES = [
     { id: 'living', name: 'Our House', art: '<path d="M30 70L100 20L170 70Z" fill="#f28b8b"/><rect x="45" y="70" width="110" height="72" fill="#fbe3c4"/><rect x="86" y="96" width="28" height="46" fill="#9b86bd"/><rect x="56" y="86" width="22" height="22" fill="#bfe3fb"/><rect x="122" y="86" width="22" height="22" fill="#bfe3fb"/>' },
     { id: 'park', name: 'Park', art: '<ellipse cx="120" cy="128" rx="56" ry="15" fill="#8fd0f5"/><rect x="50" y="80" width="16" height="62" fill="#b9845c"/><circle cx="58" cy="62" r="38" fill="#9fd8a8"/><circle cx="148" cy="38" r="19" fill="#fbe08a"/>' },
-    { id: 'petshop', name: 'Pet Shop', art: '<rect x="35" y="50" width="130" height="92" fill="#cdb8ec"/><path d="M28 50H172L164 74H36Z" fill="#9fd3c7"/><rect x="50" y="90" width="44" height="34" fill="#e2f4ff"/><rect x="112" y="88" width="34" height="54" fill="#f2a591"/><g fill="#fff8ef"><ellipse cx="100" cy="34" rx="12" ry="10"/><circle cx="85" cy="20" r="6"/><circle cx="100" cy="13" r="6"/><circle cx="115" cy="20" r="6"/></g>' }
+    { id: 'petshop', name: 'Pet Shop', art: '<rect x="35" y="50" width="130" height="92" fill="#cdb8ec"/><path d="M28 50H172L164 74H36Z" fill="#9fd3c7"/><rect x="50" y="90" width="44" height="34" fill="#e2f4ff"/><rect x="112" y="88" width="34" height="54" fill="#f2a591"/><g fill="#fff8ef"><ellipse cx="100" cy="34" rx="12" ry="10"/><circle cx="85" cy="20" r="6"/><circle cx="100" cy="13" r="6"/><circle cx="115" cy="20" r="6"/></g>' },
+    { id: 'grocery', name: 'Grocery Store', art: '<rect x="28" y="52" width="144" height="90" fill="#fff8ef"/><path d="M20 52H180L170 78H30Z" fill="#7fca7a"/><path d="M48 52H80L76 78H44Z M112 52H144L140 78H108Z" fill="#f7a8b8"/><rect x="46" y="94" width="48" height="34" fill="#e2f4ff"/><rect x="116" y="90" width="36" height="52" fill="#a9cdf2"/><circle cx="62" cy="32" r="12" fill="#e86a6a"/><circle cx="100" cy="28" r="12" fill="#fbe08a"/><circle cx="138" cy="32" r="12" fill="#7fca7a"/>' },
+    { id: 'camp', name: 'Camp', art: '<rect x="18" y="106" width="164" height="36" fill="#9fd8a8"/><path d="M24 114L50 56L76 114Z" fill="#7fca7a"/><path d="M36 96L50 42L64 96Z" fill="#96ce96"/><rect x="92" y="76" width="76" height="52" rx="6" fill="#d9a77c"/><path d="M84 80L130 42L176 80Z" fill="#b9845c"/><rect x="120" y="96" width="22" height="32" fill="#8a5a44"/><path d="M72 132Q66 112 80 116Q80 102 90 108Q98 118 88 132Z" fill="#f59a4a"/>' },
+    { id: 'school', name: 'School', art: '<rect x="30" y="64" width="140" height="78" fill="#fbe08a"/><path d="M22 64L100 28L178 64Z" fill="#f28b8b"/><rect x="82" y="94" width="36" height="48" fill="#a9cdf2"/><rect x="44" y="84" width="26" height="26" fill="#e2f4ff"/><rect x="130" y="84" width="26" height="26" fill="#e2f4ff"/><circle cx="100" cy="48" r="11" fill="#fff8ef"/><path d="M100 42V48L105 51" fill="none"/>' },
+    { id: 'pool', name: 'Pool', art: '<ellipse cx="100" cy="116" rx="82" ry="26" fill="#cfd3dd"/><ellipse cx="100" cy="116" rx="70" ry="18" fill="#6fc3f2"/><path d="M28 106Q28 52 70 46V102Z" fill="#b8c0d0"/><path d="M40 50Q54 78 52 110" fill="none" stroke="#8fd0f5" stroke-width="10"/><path d="M168 104V38" stroke="#6d5472" stroke-width="5"/><path d="M168 42Q132 48 122 108" fill="none" stroke="#f7a8b8" stroke-width="12"/>' }
   ];
   let travellers = [];
   let toldAboutDoor = false;
 
+  const CARS = [
+    { id: 'pink', name: 'Pink Car', svg: '<g stroke="#6d5472" stroke-width="5" stroke-linejoin="round"><path d="M22 68 L36 32 Q42 22 56 22 H122 Q138 22 146 34 L162 60 H182 Q196 60 196 76 V92 H14 V76 Q14 68 22 68Z" fill="#f7a8b8"/><rect x="44" y="34" width="44" height="28" rx="6" fill="#e2f4ff"/><rect x="98" y="34" width="42" height="28" rx="6" fill="#e2f4ff"/><circle cx="54" cy="94" r="18" fill="#5a435c"/><circle cx="54" cy="94" r="7" fill="#fff8ef"/><circle cx="150" cy="94" r="18" fill="#5a435c"/><circle cx="150" cy="94" r="7" fill="#fff8ef"/><circle cx="188" cy="74" r="6" fill="#fbe08a"/></g>' },
+    { id: 'van', name: 'Family Van', svg: '<g stroke="#6d5472" stroke-width="5" stroke-linejoin="round"><rect x="16" y="20" width="176" height="74" rx="18" fill="#8fd0f5"/><rect x="30" y="32" width="38" height="30" rx="6" fill="#fff8ef"/><rect x="78" y="32" width="38" height="30" rx="6" fill="#fff8ef"/><rect x="128" y="32" width="48" height="30" rx="6" fill="#e2f4ff"/><path d="M16 74 H192" stroke="#fff" stroke-width="7"/><circle cx="56" cy="96" r="18" fill="#5a435c"/><circle cx="56" cy="96" r="7" fill="#fff8ef"/><circle cx="152" cy="96" r="18" fill="#5a435c"/><circle cx="152" cy="96" r="7" fill="#fff8ef"/><circle cx="186" cy="76" r="6" fill="#fbe08a"/></g>' },
+    { id: 'bus', name: 'School Bus', svg: '<g stroke="#6d5472" stroke-width="5" stroke-linejoin="round"><rect x="12" y="22" width="184" height="72" rx="14" fill="#fbe08a"/><rect x="24" y="34" width="30" height="26" rx="5" fill="#e2f4ff"/><rect x="62" y="34" width="30" height="26" rx="5" fill="#e2f4ff"/><rect x="100" y="34" width="30" height="26" rx="5" fill="#e2f4ff"/><rect x="138" y="34" width="44" height="26" rx="5" fill="#e2f4ff"/><path d="M12 72 H196" stroke="#f59a4a" stroke-width="6"/><circle cx="54" cy="96" r="18" fill="#5a435c"/><circle cx="54" cy="96" r="7" fill="#fff8ef"/><circle cx="154" cy="96" r="18" fill="#5a435c"/><circle cx="154" cy="96" r="7" fill="#fff8ef"/></g>' },
+    { id: 'camper', name: 'Camper', svg: '<g stroke="#6d5472" stroke-width="5" stroke-linejoin="round"><path d="M16 94 V40 Q16 20 38 20 H136 L160 54 H182 Q196 54 196 72 V94Z" fill="#b6e4bd"/><rect x="32" y="36" width="38" height="26" rx="6" fill="#e2f4ff"/><rect x="82" y="36" width="32" height="26" rx="6" fill="#e2f4ff"/><rect x="128" y="38" width="28" height="24" rx="6" fill="#e2f4ff"/><path d="M16 74 H196" stroke="#f7a8b8" stroke-width="7"/><circle cx="56" cy="96" r="18" fill="#5a435c"/><circle cx="56" cy="96" r="7" fill="#fff8ef"/><circle cx="154" cy="96" r="18" fill="#5a435c"/><circle cx="154" cy="96" r="7" fill="#fff8ef"/></g>' },
+    { id: 'fire', name: 'Fire Truck', svg: '<g stroke="#6d5472" stroke-width="5" stroke-linejoin="round"><rect x="16" y="30" width="126" height="64" rx="10" fill="#f27171"/><rect x="136" y="26" width="58" height="68" rx="12" fill="#f27171"/><rect x="148" y="38" width="36" height="26" rx="5" fill="#e2f4ff"/><rect x="26" y="16" width="104" height="14" rx="5" fill="#fff8ef"/><path d="M48 16 V30 M74 16 V30 M100 16 V30" stroke="#6d5472" stroke-width="4"/><rect x="154" y="14" width="18" height="12" rx="5" fill="#6fc3f2"/><path d="M16 72 H194" stroke="#fff8ef" stroke-width="6"/><circle cx="56" cy="96" r="18" fill="#5a435c"/><circle cx="56" cy="96" r="7" fill="#fff8ef"/><circle cx="156" cy="96" r="18" fill="#5a435c"/><circle cx="156" cy="96" r="7" fill="#fff8ef"/></g>' }
+  ];
+  const CAR_KEY = 'little-house-car';
+  let chosenCar = 'pink';
+  try { const savedCar = localStorage.getItem(CAR_KEY); if (CARS.some(c => c.id === savedCar)) chosenCar = savedCar; } catch (e) { /* keep pink */ }
+
+  function renderCars() {
+    $('cars').innerHTML = CARS.map(c =>
+      `<button class="car-pick ${c.id === chosenCar ? 'on' : ''}" data-car="${c.id}"><svg viewBox="0 0 210 120">${c.svg}</svg><span>${c.name}</span></button>`).join('');
+  }
+  $('cars').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    chosenCar = b.dataset.car;
+    try { localStorage.setItem(CAR_KEY, chosenCar); } catch (e) { /* ignore */ }
+    play('honk');
+    renderCars();
+  });
+
   function openMap(going) {
     travellers = going;
     select(null);
+    renderCars();
     const here = roomDef().story;
     $('places').innerHTML = PLACES.map(p => {
       const story = C.rooms.find(r => r.id === p.id).story;
@@ -430,6 +523,17 @@
     travellers = [];
   }
 
+  async function driveTo(placeName) {
+    const car = CARS.find(c => c.id === chosenCar) || CARS[0];
+    $('driveTitle').textContent = `Off to ${placeName}!`;
+    $('driveCar').innerHTML = `<svg viewBox="0 0 210 120">${car.svg}</svg>`;
+    $('drive').hidden = false;
+    void $('driveCar').offsetWidth;
+    play('honk');
+    await wait(1550);
+    $('drive').hidden = true;
+  }
+
   $('doorBtn').addEventListener('click', async () => {
     if (drag || document.body.classList.contains('riding')) return;
     const x = roomDef().door.x;
@@ -443,10 +547,11 @@
   });
   $('mapBtn').addEventListener('click', () => { play('pop'); openMap([]); });
   $('mapClose').addEventListener('click', closeMap);
-  $('places').addEventListener('click', e => {
+  $('places').addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
     const to = C.rooms.find(r => r.id === b.dataset.place);
+    const placeInfo = PLACES.find(p => p.id === to.id);
     const going = travellers;
     closeMap();
     if (b.classList.contains('here')) return;
@@ -454,6 +559,9 @@
       remember();
       moveTo(going, to.id, to.door.x - 40, C.elevator.bottom + 45);
     }
+    document.body.classList.add('riding');
+    await driveTo(placeInfo ? placeInfo.name : to.name);
+    document.body.classList.remove('riding');
     play('chime');
     goTo(to.id);
     if (!going.length && !toldAboutDoor) { toast('To bring someone, stand them by the door and tap the round house button.'); toldAboutDoor = true; }
@@ -521,7 +629,7 @@
   function positionBar() {
     const bar = $('itemBar');
     const el = selected && elFor(selected);
-    if (!el || document.body.classList.contains('photo')) { bar.hidden = true; return; }
+    if (!el || playMode || document.body.classList.contains('photo')) { bar.hidden = true; return; }
     bar.hidden = false;
     const r = el.getBoundingClientRect();
     const b = bar.getBoundingClientRect();
@@ -720,9 +828,12 @@
     if (!el) { select(null); return; }
     e.preventDefault();
     const piece = findPiece(el.dataset.uid);
+    const item = itemById[piece.item];
+    if (playMode && !isMovable(item) && !isTappable(item)) return;
     const p = toRoom(e.clientX, e.clientY);
     drag = {
       type: 'item', id: e.pointerId, piece, el, moved: false,
+      locked: !isMovable(item),
       sx: e.clientX, sy: e.clientY, dx: piece.x - p.x, dy: piece.y - p.y
     };
   });
@@ -771,6 +882,8 @@
     const dy = e.clientY - drag.sy;
     if (!drag.moved) {
       if (Math.hypot(dx, dy) < 10) return;
+      // In Play Mode, locked furniture won't drag — taps still trigger interactive items.
+      if (drag.type === 'item' && drag.locked) return;
       // On touch, a sideways swipe in the tray scrolls it; only an upward pull picks an item up.
       if (drag.type === 'tile' && !drag.mouse && Math.abs(dx) > Math.abs(dy)) { drag = null; return; }
       drag.moved = true;
@@ -824,7 +937,7 @@
         save();
         renderItems();
       } else if (!cancelled) {
-        select(d.piece.uid);
+        if (!playMode) select(d.piece.uid);
         interact(d.piece);
         positionBar();
       }
@@ -963,8 +1076,19 @@
     soundOn = !soundOn;
     try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) { /* not saved */ }
     soundLabel();
-    play('beep');
+    if (soundOn) { unlockAudio(); play('beep'); }
   });
+
+  function setPlayMode(on) {
+    playMode = on;
+    select(null);
+    document.body.classList.toggle('play', on);
+    $('playBtn').textContent = on ? 'Build Mode' : 'Play Mode';
+    play('pop');
+    renderItems();
+    fit();
+  }
+  $('playBtn').addEventListener('click', () => setPlayMode(!playMode));
 
   $('resetBtn').addEventListener('click', () => {
     select(null);

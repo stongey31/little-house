@@ -19,6 +19,7 @@
     <nav id="roomTabs" aria-label="Rooms"></nav>
     <div class="actions">
       <button id="mapBtn" class="btn strong">Map</button>
+      <button id="playBtn" class="btn play-toggle">Play Mode</button>
       <button id="undoBtn" class="btn">Undo</button>
       <button id="soundBtn" class="btn">Sound On</button>
       <button id="resetBtn" class="btn">Reset Room</button>
@@ -71,8 +72,18 @@
   <div id="map" hidden>
     <div class="sheet">
       <h2>Where do you want to go?</h2>
+      <div id="cars" aria-label="Pick a car"></div>
       <div id="places"></div>
       <button id="mapClose" class="btn">Stay here</button>
+    </div>
+  </div>
+
+  <div id="drive" hidden aria-hidden="true">
+    <div class="road-scene">
+      <div class="drive-title" id="driveTitle"></div>
+      <div class="road">
+        <div class="drive-car" id="driveCar"></div>
+      </div>
     </div>
   </div>
 
